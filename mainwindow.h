@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QImage>
+#include <QString>
 
 class QLabel;
 
@@ -32,8 +33,12 @@ private slots:
     void cropImage();
     void rotateImage();
 
+    void zoomIn();
+    void zoomOut();
+
 private:
     void refreshImage();
+    void showResult(const QImage &image);
     bool writeImage(const QString &path, int quality = -1);
 
     QImage currentImage;

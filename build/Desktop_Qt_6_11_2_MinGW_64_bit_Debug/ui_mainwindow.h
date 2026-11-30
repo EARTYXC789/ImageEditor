@@ -41,6 +41,8 @@ public:
     QAction *actionAll_Select;
     QAction *actionPaste;
     QAction *actionExport;
+    QAction *actionZoom_In;
+    QAction *actionZoom_Out;
     QWidget *centralwidget;
     QVBoxLayout *verticalLayout;
     QScrollArea *scrollArea;
@@ -111,6 +113,10 @@ public:
         actionPaste->setIcon(icon7);
         actionExport = new QAction(MainWindow);
         actionExport->setObjectName("actionExport");
+        actionZoom_In = new QAction(MainWindow);
+        actionZoom_In->setObjectName("actionZoom_In");
+        actionZoom_Out = new QAction(MainWindow);
+        actionZoom_Out->setObjectName("actionZoom_Out");
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         verticalLayout = new QVBoxLayout(centralwidget);
@@ -177,6 +183,8 @@ public:
         menuEdit->addAction(actionAll_Select);
         menuEdit->addAction(actionPaste);
         menuEdit->addAction(actionRotate_Right_90);
+        menuEdit->addAction(actionZoom_In);
+        menuEdit->addAction(actionZoom_Out);
         FiletoolBar->addAction(actionNew);
         FiletoolBar->addAction(actionOpen_Image);
         FiletoolBar->addAction(actionSave);
@@ -186,6 +194,8 @@ public:
         EdittoolBar->addAction(actionCopy);
         EdittoolBar->addAction(actionPaste);
         EdittoolBar->addAction(actionRotate_Right_90);
+        EdittoolBar->addAction(actionZoom_In);
+        EdittoolBar->addAction(actionZoom_Out);
 
         retranslateUi(MainWindow);
 
@@ -234,6 +244,8 @@ public:
         actionPaste->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+V", nullptr));
 #endif // QT_CONFIG(shortcut)
         actionExport->setText(QCoreApplication::translate("MainWindow", "Export", nullptr));
+        actionZoom_In->setText(QCoreApplication::translate("MainWindow", "Zoom In", nullptr));
+        actionZoom_Out->setText(QCoreApplication::translate("MainWindow", "Zoom Out", nullptr));
         menuFile->setTitle(QCoreApplication::translate("MainWindow", "File", nullptr));
         menuEdit->setTitle(QCoreApplication::translate("MainWindow", "Edit", nullptr));
         FiletoolBar->setWindowTitle(QCoreApplication::translate("MainWindow", "File", nullptr));

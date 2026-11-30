@@ -1,5 +1,6 @@
 ﻿#include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "imageprocessor.h"
 
 #include <QAction>
 #include <QFileDialog>
@@ -13,8 +14,8 @@
 #include <QScrollArea>
 #include <QStatusBar>
 #include <QTransform>
-
-
+#include <QDialog>
+#include <QVBoxLayout>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -33,6 +34,10 @@ MainWindow::MainWindow(QWidget *parent)
     // 將 QLabel 放進 QScrollArea
     ui->scrollArea->setWidgetResizable(false);
     ui->scrollArea->setWidget(imageLabel);
+
+    // 新增以下兩行
+    ui->scrollArea->setAlignment(Qt::AlignCenter);
+    imageLabel->adjustSize();
 
     // 檔案 QAction 的 Signal / Slot
     connect(ui->actionOpen_Image, &QAction::triggered,
@@ -64,6 +69,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->btnRotate, &QPushButton::clicked,
             ui->actionRotate_Right_90, &QAction::trigger);
 
+    connect(ui->actionZoom_In, &QAction::triggered,
+            this, &MainWindow::zoomIn);
+
+    connect(ui->actionZoom_Out, &QAction::triggered,
+            this, &MainWindow::zoomOut);
+
+
     statusBar()->showMessage("Ready");
 
 }
@@ -78,6 +90,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::openImage()
 {
+    // 1. 開啟檔案選擇視窗
     QString path = QFileDialog::getOpenFileName(
         this,
         "Open Image",
@@ -85,24 +98,36 @@ void MainWindow::openImage()
         "Images (*.png *.jpg *.jpeg *.bmp)"
         );
 
+    // 2. 使用者取消選擇
     if (path.isEmpty())
         return;
 
-    QImage image;
+    // 3. 交給 ImageProcessor 讀取影像
+    QImage image = ImageProcessor::loadImage(path);
 
-    if (!image.load(path)) {
+    // 4. 檢查是否成功讀取
+    if (image.isNull()) {
         QMessageBox::warning(
-            this, "Error", "無法開啟圖片");
+            this,
+            "Error",
+            "無法開啟圖片"
+            );
+
         return;
     }
 
+    // 5. 更新目前的影像資料
     currentImage = image;
     currentFilePath = path;
 
+    // 6. 更新視窗
     refreshImage();
 
+    // 7. 顯示狀態
     statusBar()->showMessage("圖片開啟成功", 3000);
 }
+
+//----------------------------------------------------------------------
 
 void MainWindow::refreshImage()
 {
@@ -301,4 +326,87 @@ void MainWindow::exportImage()
             this, "Export",
             "輸出成功，可以繼續編輯圖片。");
     }
+}
+
+//----------------------------------------------------------------------
+
+void MainWindow::zoomIn()
+{
+    if (currentImage.isNull()) {
+        QMessageBox::information(
+            this, "Zoom In", "請先開啟圖片"
+            );
+
+        return;
+    }
+
+    QImage result =
+        ImageProcessor::resizeImage(currentImage, 2.0);
+
+    showResult(result);
+}
+
+void MainWindow::zoomOut()
+{
+    if (currentImage.isNull()) {
+        QMessageBox::information(
+            this, "Zoom Out", "請先開啟圖片"
+            );
+
+        return;
+    }
+
+    QImage result =
+        ImageProcessor::resizeImage(currentImage, 0.5);
+
+    showResult(result);
+}
+
+void MainWindow::showResult(const QImage &image)
+{
+    if (image.isNull()) {
+        QMessageBox::warning(
+            this, "Error", "影像處理失敗"
+            );
+
+        return;
+    }
+
+    // 建立新視窗
+    QDialog *dialog = new QDialog(this);
+
+    dialog->setWindowTitle("處理結果");
+
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+
+    // 建立 Layout
+    QVBoxLayout *layout = new QVBoxLayout(dialog);
+
+    // 建立影像顯示元件
+    QLabel *label = new QLabel;
+
+    label->setAlignment(Qt::AlignCenter);
+
+    QPixmap pixmap = QPixmap::fromImage(image);
+
+    label->setPixmap(pixmap);
+    label->resize(pixmap.size());
+
+    // 建立捲動區域
+    QScrollArea *scrollArea = new QScrollArea;
+
+    scrollArea->setWidgetResizable(false);
+    scrollArea->setAlignment(Qt::AlignCenter);
+    scrollArea->setWidget(label);
+
+    layout->addWidget(scrollArea);
+
+    // 限制初始視窗大小
+    dialog->resize(
+        qMin(image.width() + 40, 900),
+        qMin(image.height() + 40, 700)
+        );
+
+    // 顯示視窗
+    dialog->show();
 }
