@@ -41,6 +41,7 @@ public:
     QAction *actionAll_Select;
     QAction *actionPaste;
     QAction *actionExport;
+    QAction *actionImageTransform;
     QAction *actionZoom_In;
     QAction *actionZoom_Out;
     QWidget *centralwidget;
@@ -117,6 +118,11 @@ public:
         actionPaste->setIcon(icon7);
         actionExport = new QAction(MainWindow);
         actionExport->setObjectName("actionExport");
+        actionImageTransform = new QAction(MainWindow);
+        actionImageTransform->setObjectName("actionImageTransform");
+        QIcon icon8;
+        icon8.addFile(QString::fromUtf8(":/images/images/editor.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionImageTransform->setIcon(icon8);
         actionZoom_In = new QAction(MainWindow);
         actionZoom_In->setObjectName("actionZoom_In");
         actionZoom_Out = new QAction(MainWindow);
@@ -207,6 +213,7 @@ public:
         menuEdit->addAction(actionAll_Select);
         menuEdit->addAction(actionPaste);
         menuEdit->addAction(actionRotate_Right_90);
+        menuEdit->addAction(actionImageTransform);
         menuEdit->addAction(actionZoom_In);
         menuEdit->addAction(actionZoom_Out);
         FiletoolBar->addAction(actionNew);
@@ -218,6 +225,7 @@ public:
         EdittoolBar->addAction(actionCopy);
         EdittoolBar->addAction(actionPaste);
         EdittoolBar->addAction(actionRotate_Right_90);
+        EdittoolBar->addAction(actionImageTransform);
         EdittoolBar->addAction(actionZoom_In);
         EdittoolBar->addAction(actionZoom_Out);
 
@@ -268,6 +276,10 @@ public:
         actionPaste->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+V", nullptr));
 #endif // QT_CONFIG(shortcut)
         actionExport->setText(QCoreApplication::translate("MainWindow", "Export", nullptr));
+        actionImageTransform->setText(QCoreApplication::translate("MainWindow", "Image Transform", nullptr));
+#if QT_CONFIG(tooltip)
+        actionImageTransform->setToolTip(QCoreApplication::translate("MainWindow", "Image Transform (Mirror / Rotate)", nullptr));
+#endif // QT_CONFIG(tooltip)
         actionZoom_In->setText(QCoreApplication::translate("MainWindow", "Zoom In", nullptr));
         actionZoom_Out->setText(QCoreApplication::translate("MainWindow", "Zoom Out", nullptr));
         menuFile->setTitle(QCoreApplication::translate("MainWindow", "File", nullptr));

@@ -65,6 +65,7 @@
     <addaction name="actionAll_Select" />
     <addaction name="actionPaste" />
     <addaction name="actionRotate_Right_90" />
+    <addaction name="actionImageTransform" />
     <addaction name="actionZoom_In" />
     <addaction name="actionZoom_Out" />
    </widget>
@@ -101,6 +102,7 @@
    <addaction name="actionCopy" />
    <addaction name="actionPaste" />
    <addaction name="actionRotate_Right_90" />
+   <addaction name="actionImageTransform" />
    <addaction name="actionZoom_In" />
    <addaction name="actionZoom_Out" />
   </widget>
@@ -282,6 +284,18 @@
   <action name="actionExport">
    <property name="text">
     <string>Export</string>
+   </property>
+  </action>
+  <action name="actionImageTransform">
+   <property name="icon">
+    <iconset resource="resourrce.qrc">
+     <normaloff>:/images/images/editor.png</normaloff>:/images/images/editor.png</iconset>
+   </property>
+   <property name="text">
+    <string>Image Transform</string>
+   </property>
+   <property name="toolTip">
+    <string>Image Transform (Mirror / Rotate)</string>
    </property>
   </action>
   <action name="actionZoom_In">

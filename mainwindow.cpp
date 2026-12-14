@@ -124,8 +124,12 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->actionZoom_Out, &QAction::triggered,
             this, &MainWindow::zoomOut);
 
-    connect(ui->btnTransform, &QPushButton::clicked,
+    // 選單、工具列與側邊按鈕共用同一個 QAction
+    connect(ui->actionImageTransform, &QAction::triggered,
             this, &MainWindow::openTransform);
+
+    connect(ui->btnTransform, &QPushButton::clicked,
+            ui->actionImageTransform, &QAction::trigger);
 
     connect(ui->btnZoomIn, &QPushButton::clicked,
             this, &MainWindow::zoomIn);
