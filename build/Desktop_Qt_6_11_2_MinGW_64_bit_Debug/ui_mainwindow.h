@@ -58,6 +58,10 @@ public:
     QVBoxLayout *verticalLayout_2;
     QPushButton *btnCrop;
     QPushButton *btnRotate;
+    QPushButton *btnTransform;
+    QPushButton *btnZoomIn;
+    QPushButton *btnZoomOut;
+    QPushButton *btnCenterImage;
 
     void setupUi(QMainWindow *MainWindow)
     {
@@ -166,6 +170,26 @@ public:
 
         verticalLayout_2->addWidget(btnRotate);
 
+        btnTransform = new QPushButton(dockWidgetContents);
+        btnTransform->setObjectName("btnTransform");
+
+        verticalLayout_2->addWidget(btnTransform);
+
+        btnZoomIn = new QPushButton(dockWidgetContents);
+        btnZoomIn->setObjectName("btnZoomIn");
+
+        verticalLayout_2->addWidget(btnZoomIn);
+
+        btnZoomOut = new QPushButton(dockWidgetContents);
+        btnZoomOut->setObjectName("btnZoomOut");
+
+        verticalLayout_2->addWidget(btnZoomOut);
+
+        btnCenterImage = new QPushButton(dockWidgetContents);
+        btnCenterImage->setObjectName("btnCenterImage");
+
+        verticalLayout_2->addWidget(btnCenterImage);
+
         dockWidget->setWidget(dockWidgetContents);
         MainWindow->addDockWidget(Qt::DockWidgetArea::LeftDockWidgetArea, dockWidget);
 
@@ -225,7 +249,7 @@ public:
         actionRotate_Right_90->setText(QCoreApplication::translate("MainWindow", "Rotate Right 90\302\260", nullptr));
         actionNew->setText(QCoreApplication::translate("MainWindow", "New", nullptr));
 #if QT_CONFIG(shortcut)
-        actionNew->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+Z", nullptr));
+        actionNew->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+N", nullptr));
 #endif // QT_CONFIG(shortcut)
         actionCopy->setText(QCoreApplication::translate("MainWindow", "Copy", nullptr));
 #if QT_CONFIG(shortcut)
@@ -253,6 +277,10 @@ public:
         dockWidget->setWindowTitle(QCoreApplication::translate("MainWindow", "\345\275\261\345\203\217\350\231\225\347\220\206", nullptr));
         btnCrop->setText(QCoreApplication::translate("MainWindow", "Crop", nullptr));
         btnRotate->setText(QCoreApplication::translate("MainWindow", "Rotate Right 90\302\260", nullptr));
+        btnTransform->setText(QCoreApplication::translate("MainWindow", "Image Transform", nullptr));
+        btnZoomIn->setText(QCoreApplication::translate("MainWindow", "Zoom In", nullptr));
+        btnZoomOut->setText(QCoreApplication::translate("MainWindow", "Zoom Out", nullptr));
+        btnCenterImage->setText(QCoreApplication::translate("MainWindow", "Center Image", nullptr));
     } // retranslateUi
 
 };
