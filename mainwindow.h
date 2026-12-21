@@ -1,78 +1,59 @@
 ﻿#ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-
 #include <QMainWindow>
 #include <QImage>
-#include <QString>
-#include <QRubberBand>
+#include <QStack>
 #include <QPoint>
 #include <QRect>
-#include <QEvent>
-#include <QStack>
+#include <QString>
 
 class QLabel;
-
-namespace Ui {
+class QRubberBand;
+class HistogramDialog;
+namespace Ui
+{
 class MainWindow;
 }
 
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
-
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
 protected:
-    bool eventFilter(QObject *watched,
-                     QEvent *event) override;
-
+    bool eventFilter(QObject *, QEvent *) override;
 private slots:
     void openImage();
     void saveImage();
     void saveImageAs();
     void exportImage();
-
     void cropImage();
     void rotateImage();
-
     void zoomIn();
     void zoomOut();
-
     void openTransform();
     void centerImage();
-
-    void applyCrop(const QRect &rect);
+    void applyCrop(const QRect &);
     void undo();
+    void showHistogram();
 
 private:
     Ui::MainWindow *ui;
-
     void refreshImage();
-    void setZoom(double factor);
-    void showResult(const QImage &image);
+    void setZoom(double);
     void cancelCrop();
-    void commitImage(const QImage &image);
-
-    bool writeImage(const QString &path, int quality = -1);
-
-    QImage originalImage;
-    QImage currentImage;
-
+    void commitImage(const QImage &);
+    bool writeImage(const QString &, int quality = -1);
+    QImage originalImage, currentImage;
     QString currentFilePath;
     QLabel *imageLabel = nullptr;
-
     double zoomFactor = 1.0;
-
-    // 滑鼠裁剪
-    bool cropMode = false;
-    bool selecting = false;
+    bool cropMode = false, selecting = false;
     QPoint startPoint;
     QRubberBand *rubberBand = nullptr;
-
-    // 復原：最多保留 20 筆編輯前的影像
     QStack<QImage> undoHistory;
+    HistogramDialog *histogramDialog = nullptr;
 };
-
 #endif

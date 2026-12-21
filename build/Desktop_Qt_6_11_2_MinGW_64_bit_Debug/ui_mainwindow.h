@@ -14,6 +14,7 @@
 #include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QDockWidget>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
@@ -29,25 +30,26 @@ QT_BEGIN_NAMESPACE
 class Ui_MainWindow
 {
 public:
+    QAction *actionNew;
     QAction *actionOpen_Image;
     QAction *actionSave;
     QAction *actionSave_As;
+    QAction *actionExport;
     QAction *actionExit;
-    QAction *actionCrop;
-    QAction *actionRotate_Right_90;
-    QAction *actionNew;
-    QAction *actionCopy;
     QAction *actionUndo;
+    QAction *actionCrop;
+    QAction *actionCopy;
     QAction *actionAll_Select;
     QAction *actionPaste;
-    QAction *actionExport;
+    QAction *actionRotate_Right_90;
     QAction *actionImageTransform;
     QAction *actionZoom_In;
     QAction *actionZoom_Out;
+    QAction *actionHistogram;
     QWidget *centralwidget;
     QVBoxLayout *verticalLayout;
     QScrollArea *scrollArea;
-    QWidget *scrollAreaWidgetContents;
+    QLabel *imageLabel;
     QStatusBar *statusbar;
     QMenuBar *menubar;
     QMenu *menuFile;
@@ -69,55 +71,59 @@ public:
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
         MainWindow->resize(800, 600);
-        actionOpen_Image = new QAction(MainWindow);
-        actionOpen_Image->setObjectName("actionOpen_Image");
-        QIcon icon;
-        icon.addFile(QString::fromUtf8(":/images/images/open.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionOpen_Image->setIcon(icon);
-        actionSave = new QAction(MainWindow);
-        actionSave->setObjectName("actionSave");
-        QIcon icon1;
-        icon1.addFile(QString::fromUtf8(":/images/images/save.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionSave->setIcon(icon1);
-        actionSave->setMenuRole(QAction::MenuRole::QuitRole);
-        actionSave_As = new QAction(MainWindow);
-        actionSave_As->setObjectName("actionSave_As");
-        QIcon icon2;
-        icon2.addFile(QString::fromUtf8(":/images/images/asave.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionSave_As->setIcon(icon2);
-        actionExit = new QAction(MainWindow);
-        actionExit->setObjectName("actionExit");
-        actionCrop = new QAction(MainWindow);
-        actionCrop->setObjectName("actionCrop");
-        QIcon icon3;
-        icon3.addFile(QString::fromUtf8(":/images/images/cut.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionCrop->setIcon(icon3);
-        actionRotate_Right_90 = new QAction(MainWindow);
-        actionRotate_Right_90->setObjectName("actionRotate_Right_90");
         actionNew = new QAction(MainWindow);
         actionNew->setObjectName("actionNew");
-        QIcon icon4;
-        icon4.addFile(QString::fromUtf8(":/images/images/new.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionNew->setIcon(icon4);
-        actionCopy = new QAction(MainWindow);
-        actionCopy->setObjectName("actionCopy");
-        QIcon icon5;
-        icon5.addFile(QString::fromUtf8(":/images/images/copy.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionCopy->setIcon(icon5);
+        actionNew->setEnabled(false);
+        QIcon icon;
+        icon.addFile(QString::fromUtf8(":/images/images/new.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionNew->setIcon(icon);
+        actionOpen_Image = new QAction(MainWindow);
+        actionOpen_Image->setObjectName("actionOpen_Image");
+        QIcon icon1;
+        icon1.addFile(QString::fromUtf8(":/images/images/open.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionOpen_Image->setIcon(icon1);
+        actionSave = new QAction(MainWindow);
+        actionSave->setObjectName("actionSave");
+        QIcon icon2;
+        icon2.addFile(QString::fromUtf8(":/images/images/save.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionSave->setIcon(icon2);
+        actionSave_As = new QAction(MainWindow);
+        actionSave_As->setObjectName("actionSave_As");
+        QIcon icon3;
+        icon3.addFile(QString::fromUtf8(":/images/images/asave.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionSave_As->setIcon(icon3);
+        actionExport = new QAction(MainWindow);
+        actionExport->setObjectName("actionExport");
+        actionExit = new QAction(MainWindow);
+        actionExit->setObjectName("actionExit");
         actionUndo = new QAction(MainWindow);
         actionUndo->setObjectName("actionUndo");
+        actionUndo->setEnabled(false);
+        QIcon icon4;
+        icon4.addFile(QString::fromUtf8(":/images/images/undo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionUndo->setIcon(icon4);
+        actionCrop = new QAction(MainWindow);
+        actionCrop->setObjectName("actionCrop");
+        QIcon icon5;
+        icon5.addFile(QString::fromUtf8(":/images/images/cut.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionCrop->setIcon(icon5);
+        actionCopy = new QAction(MainWindow);
+        actionCopy->setObjectName("actionCopy");
+        actionCopy->setEnabled(false);
         QIcon icon6;
-        icon6.addFile(QString::fromUtf8(":/images/images/undo.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
-        actionUndo->setIcon(icon6);
+        icon6.addFile(QString::fromUtf8(":/images/images/copy.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
+        actionCopy->setIcon(icon6);
         actionAll_Select = new QAction(MainWindow);
         actionAll_Select->setObjectName("actionAll_Select");
+        actionAll_Select->setEnabled(false);
         actionPaste = new QAction(MainWindow);
         actionPaste->setObjectName("actionPaste");
+        actionPaste->setEnabled(false);
         QIcon icon7;
         icon7.addFile(QString::fromUtf8(":/images/images/paste.png"), QSize(), QIcon::Mode::Normal, QIcon::State::Off);
         actionPaste->setIcon(icon7);
-        actionExport = new QAction(MainWindow);
-        actionExport->setObjectName("actionExport");
+        actionRotate_Right_90 = new QAction(MainWindow);
+        actionRotate_Right_90->setObjectName("actionRotate_Right_90");
         actionImageTransform = new QAction(MainWindow);
         actionImageTransform->setObjectName("actionImageTransform");
         QIcon icon8;
@@ -127,17 +133,23 @@ public:
         actionZoom_In->setObjectName("actionZoom_In");
         actionZoom_Out = new QAction(MainWindow);
         actionZoom_Out->setObjectName("actionZoom_Out");
+        actionHistogram = new QAction(MainWindow);
+        actionHistogram->setObjectName("actionHistogram");
+        actionHistogram->setEnabled(false);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         verticalLayout = new QVBoxLayout(centralwidget);
         verticalLayout->setObjectName("verticalLayout");
         scrollArea = new QScrollArea(centralwidget);
         scrollArea->setObjectName("scrollArea");
-        scrollArea->setWidgetResizable(true);
-        scrollAreaWidgetContents = new QWidget();
-        scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
-        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 654, 499));
-        scrollArea->setWidget(scrollAreaWidgetContents);
+        scrollArea->setWidgetResizable(false);
+        scrollArea->setAlignment(Qt::AlignCenter);
+        imageLabel = new QLabel();
+        imageLabel->setObjectName("imageLabel");
+        imageLabel->setGeometry(QRect(0, 0, 300, 30));
+        imageLabel->setAlignment(Qt::AlignCenter);
+        imageLabel->setScaledContents(false);
+        scrollArea->setWidget(imageLabel);
 
         verticalLayout->addWidget(scrollArea);
 
@@ -147,7 +159,6 @@ public:
         MainWindow->setStatusBar(statusbar);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 800, 20));
         menuFile = new QMenu(menubar);
         menuFile->setObjectName("menuFile");
         menuEdit = new QMenu(menubar);
@@ -167,7 +178,7 @@ public:
         verticalLayout_2->setObjectName("verticalLayout_2");
         btnCrop = new QPushButton(dockWidgetContents);
         btnCrop->setObjectName("btnCrop");
-        btnCrop->setIcon(icon3);
+        btnCrop->setIcon(icon5);
 
         verticalLayout_2->addWidget(btnCrop);
 
@@ -178,6 +189,7 @@ public:
 
         btnTransform = new QPushButton(dockWidgetContents);
         btnTransform->setObjectName("btnTransform");
+        btnTransform->setIcon(icon8);
 
         verticalLayout_2->addWidget(btnTransform);
 
@@ -216,6 +228,7 @@ public:
         menuEdit->addAction(actionImageTransform);
         menuEdit->addAction(actionZoom_In);
         menuEdit->addAction(actionZoom_Out);
+        menuEdit->addAction(actionHistogram);
         FiletoolBar->addAction(actionNew);
         FiletoolBar->addAction(actionOpen_Image);
         FiletoolBar->addAction(actionSave);
@@ -228,6 +241,7 @@ public:
         EdittoolBar->addAction(actionImageTransform);
         EdittoolBar->addAction(actionZoom_In);
         EdittoolBar->addAction(actionZoom_Out);
+        EdittoolBar->addAction(actionHistogram);
 
         retranslateUi(MainWindow);
 
@@ -236,7 +250,11 @@ public:
 
     void retranslateUi(QMainWindow *MainWindow)
     {
-        MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
+        MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "Image Editor", nullptr));
+        actionNew->setText(QCoreApplication::translate("MainWindow", "New", nullptr));
+#if QT_CONFIG(shortcut)
+        actionNew->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+N", nullptr));
+#endif // QT_CONFIG(shortcut)
         actionOpen_Image->setText(QCoreApplication::translate("MainWindow", "Open Image", nullptr));
 #if QT_CONFIG(shortcut)
         actionOpen_Image->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+O", nullptr));
@@ -249,23 +267,19 @@ public:
 #if QT_CONFIG(shortcut)
         actionSave_As->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+Shift+S", nullptr));
 #endif // QT_CONFIG(shortcut)
+        actionExport->setText(QCoreApplication::translate("MainWindow", "Export", nullptr));
         actionExit->setText(QCoreApplication::translate("MainWindow", "Exit", nullptr));
+        actionUndo->setText(QCoreApplication::translate("MainWindow", "Undo", nullptr));
+#if QT_CONFIG(shortcut)
+        actionUndo->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+Z", nullptr));
+#endif // QT_CONFIG(shortcut)
         actionCrop->setText(QCoreApplication::translate("MainWindow", "Crop", nullptr));
 #if QT_CONFIG(shortcut)
         actionCrop->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+X", nullptr));
 #endif // QT_CONFIG(shortcut)
-        actionRotate_Right_90->setText(QCoreApplication::translate("MainWindow", "Rotate Right 90\302\260", nullptr));
-        actionNew->setText(QCoreApplication::translate("MainWindow", "New", nullptr));
-#if QT_CONFIG(shortcut)
-        actionNew->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+N", nullptr));
-#endif // QT_CONFIG(shortcut)
         actionCopy->setText(QCoreApplication::translate("MainWindow", "Copy", nullptr));
 #if QT_CONFIG(shortcut)
         actionCopy->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+C", nullptr));
-#endif // QT_CONFIG(shortcut)
-        actionUndo->setText(QCoreApplication::translate("MainWindow", "Undo", nullptr));
-#if QT_CONFIG(shortcut)
-        actionUndo->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+Z", nullptr));
 #endif // QT_CONFIG(shortcut)
         actionAll_Select->setText(QCoreApplication::translate("MainWindow", "All Select", nullptr));
 #if QT_CONFIG(shortcut)
@@ -275,13 +289,18 @@ public:
 #if QT_CONFIG(shortcut)
         actionPaste->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+V", nullptr));
 #endif // QT_CONFIG(shortcut)
-        actionExport->setText(QCoreApplication::translate("MainWindow", "Export", nullptr));
+        actionRotate_Right_90->setText(QCoreApplication::translate("MainWindow", "Rotate Right 90\302\260", nullptr));
         actionImageTransform->setText(QCoreApplication::translate("MainWindow", "Image Transform", nullptr));
-#if QT_CONFIG(tooltip)
-        actionImageTransform->setToolTip(QCoreApplication::translate("MainWindow", "Image Transform (Mirror / Rotate)", nullptr));
-#endif // QT_CONFIG(tooltip)
         actionZoom_In->setText(QCoreApplication::translate("MainWindow", "Zoom In", nullptr));
         actionZoom_Out->setText(QCoreApplication::translate("MainWindow", "Zoom Out", nullptr));
+        actionHistogram->setText(QCoreApplication::translate("MainWindow", "\347\233\264\346\226\271\345\234\226", nullptr));
+#if QT_CONFIG(shortcut)
+        actionHistogram->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+H", nullptr));
+#endif // QT_CONFIG(shortcut)
+#if QT_CONFIG(tooltip)
+        actionHistogram->setToolTip(QCoreApplication::translate("MainWindow", "\351\241\257\347\244\272\344\276\206\346\272\220\345\275\261\345\203\217\347\232\204\347\201\260\351\232\216\347\233\264\346\226\271\345\234\226", nullptr));
+#endif // QT_CONFIG(tooltip)
+        imageLabel->setText(QCoreApplication::translate("MainWindow", "\350\253\213\344\275\277\347\224\250 File > Open Image \351\226\213\345\225\237\345\234\226\347\211\207", nullptr));
         menuFile->setTitle(QCoreApplication::translate("MainWindow", "File", nullptr));
         menuEdit->setTitle(QCoreApplication::translate("MainWindow", "Edit", nullptr));
         FiletoolBar->setWindowTitle(QCoreApplication::translate("MainWindow", "File", nullptr));

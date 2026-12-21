@@ -16,15 +16,6 @@ ImageTransform::ImageTransform(QWidget *parent)
 {
     ui->setupUi(this);
 
-    setWindowTitle("ImageTransform");
-
-    ui->labelPreview->setFixedSize(400, 300);
-    ui->labelPreview->setAlignment(Qt::AlignCenter);
-
-    ui->dialRotate->setRange(-180, 180);
-    ui->dialRotate->setValue(0);
-    ui->dialRotate->setNotchesVisible(true);
-
     // 鏡射執行按鈕
     connect(ui->btnExecute,
             &QPushButton::clicked,
@@ -67,7 +58,6 @@ ImageTransform::ImageTransform(QWidget *parent)
             this,
             &QDialog::reject);
 
-    ui->btnApply->setEnabled(false);
 }
 
 ImageTransform::~ImageTransform()

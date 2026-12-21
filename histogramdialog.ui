@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+  <class>HistogramDialog</class>
+  <widget class="QDialog" name="HistogramDialog">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>680</width>
+        <height>420</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>灰階直方圖</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+        <widget class="QLabel" name="histogramLabel">
+          <property name="minimumSize">
+            <size>
+              <width>640</width>
+              <height>340</height>
+            </size>
+          </property>
+          <property name="alignment">
+            <set>Qt::AlignCenter</set>
+          </property>
+          <property name="text">
+            <string>Histogram Preview</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QLabel" name="infoLabel">
+          <property name="alignment">
+            <set>Qt::AlignCenter</set>
+          </property>
+          <property name="text">
+            <string>像素總數：0 | 最高次數：0</string>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QPushButton" name="btnClose">
+          <property name="text">
+            <string>關閉</string>
+          </property>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

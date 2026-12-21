@@ -1,99 +1,64 @@
-
 #include "imageprocessor.h"
-#include <cmath>
 #include <QImageReader>
 #include <QTransform>
 #include <QtMath>
+#include <cmath>
 
-// 開啟圖片
-QImage ImageProcessor::loadImage(
-    const QString &path)
+QImage ImageProcessor::loadImage(const QString &path)
 {
     QImageReader reader(path);
     reader.setAutoTransform(true);
-
     return reader.read();
 }
 
-// 縮放圖片
-QImage ImageProcessor::resizeImage(
-    const QImage &image,
-    double scale)
+QImage ImageProcessor::resizeImage(const QImage &im, double scale)
 {
-    if (image.isNull() || scale <= 0)
-        return QImage();
-
-    int width =
-        qMax(1, qRound(image.width() * scale));
-
-    int height =
-        qMax(1, qRound(image.height() * scale));
-
-    return image.scaled(
-        width,
-        height,
-        Qt::KeepAspectRatio,
-        Qt::SmoothTransformation);
+    if (im.isNull() || scale <= 0)
+        return {};
+    return im.scaled(qMax(1, qRound(im.width() * scale)), qMax(1, qRound(im.height() * scale)),
+                     Qt::KeepAspectRatio, Qt::SmoothTransformation);
 }
 
-// 旋轉圖片
-QImage ImageProcessor::rotate(
-    const QImage &image,
-    double angle)
+QImage ImageProcessor::rotate(const QImage &im, double angle)
 {
-    if (image.isNull())
-        return QImage();
-
+    if (im.isNull())
+        return {};
     if (angle == 0)
-        return image;
-
-    QTransform transform;
-    transform.rotate(angle);
-
-    // 90 度的倍數不需要平滑插值
-    if (qFuzzyIsNull(std::fmod(angle, 90.0))) {
-        return image.transformed(
-            transform,
-            Qt::FastTransformation);
-    }
-
-    return image.convertToFormat(
-                    QImage::Format_ARGB32)
-        .transformed(
-            transform,
-            Qt::SmoothTransformation);
+        return im;
+    QTransform t;
+    t.rotate(angle);
+    if (qFuzzyIsNull(std::fmod(angle, 90.0)))
+        return im.transformed(t, Qt::FastTransformation);
+    return im.convertToFormat(QImage::Format_ARGB32).transformed(t, Qt::SmoothTransformation);
 }
 
-// 水平與垂直鏡射
-QImage ImageProcessor::flip(
-    const QImage &image,
-    bool horizontal,
-    bool vertical)
+QImage ImageProcessor::flip(const QImage &im, bool h, bool v)
 {
-    if (!horizontal && !vertical)
-        return image;
-
-    Qt::Orientations direction;
-
-    if (horizontal)
-        direction |= Qt::Horizontal;
-
-    if (vertical)
-        direction |= Qt::Vertical;
-
-    return image.flipped(direction);
+    if (!h && !v)
+        return im;
+    Qt::Orientations d;
+    if (h)
+        d |= Qt::Horizontal;
+    if (v)
+        d |= Qt::Vertical;
+    return im.flipped(d);
 }
 
-// 裁剪圖片
-QImage ImageProcessor::crop(
-    const QImage &image,
-    const QRect &rect)
+QImage ImageProcessor::crop(const QImage &im, const QRect &r)
 {
-    QRect area = rect.normalized()
-    .intersected(image.rect());
+    QRect a = r.normalized().intersected(im.rect());
+    if (a.isEmpty())
+        return {};
+    return im.copy(a);
+}
 
-    if (area.isEmpty())
-        return QImage();
-
-    return image.copy(area);
+ImageProcessor::Histogram ImageProcessor::calcHistogram(const QImage &im)
+{
+    Histogram bins{};
+    if (im.isNull())
+        return bins;
+    for (int y = 0; y < im.height(); ++y)
+        for (int x = 0; x < im.width(); ++x)
+            ++bins[qGray(im.pixelColor(x, y).rgb())];
+    return bins;
 }
